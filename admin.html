@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Dashboard - Sell For</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#ec5b13", "background-light": "#f8f6f6", "background-dark": "#221610" },
+                    fontFamily: { "display": ["Inter", "sans-serif"], "serif": ["Playfair Display", "serif"] },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col">
+    <header class="sticky top-0 z-50 w-full border-b border-white/20 dark:border-slate-700/30 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="text-primary">
+                        <svg class="w-8 h-8" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight serif-heading text-slate-900 dark:text-white">Sell
+                        For</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="shop.html">Shop</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors"
+                        href="categories.html">Categories</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <!-- Auth Dropdown -->
+                    <div class="relative auth-dropdown-container">
+                        <button id="auth-menu-button"
+                            class="h-8 w-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden cursor-pointer focus:outline-none flex items-center justify-center transition-all hover:ring-2 hover:ring-primary/50">
+                            <img id="auth-user-avatar" alt="Profile" class="h-full w-full object-cover"
+                                src="https://ui-avatars.com/api/?name=Guest&background=94a3b8&color=fff" />
+                        </button>
+                        <div id="auth-dropdown-menu"
+                            class="absolute right-0 mt-2 w-48 bg-white/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden hidden z-50">
+                            <div id="auth-unauthenticated" class="py-1">
+                                <a href="login.html"
+                                    class="block px-4 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-primary transition-colors">Login</a>
+                                <a href="signup.html"
+                                    class="block px-4 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-primary transition-colors">Sign
+                                    Up</a>
+                            </div>
+                            <div id="auth-authenticated" class="py-1 hidden">
+                                <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-700">
+                                    <p id="auth-user-name"
+                                        class="text-sm font-bold text-slate-900 dark:text-white truncate">User Name</p>
+                                    <p id="auth-user-role"
+                                        class="text-xs text-primary font-bold uppercase tracking-wider truncate mt-1">
+                                        Customer</p>
+                                </div>
+                                <a id="auth-admin-link" href="admin.html"
+                                    class="px-4 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-primary transition-colors flex items-center gap-2 hidden">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    Dashboard
+                                </a>
+                                <button id="auth-logout"
+                                    class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-red-500 transition-colors flex items-center gap-2 border-t border-slate-100 dark:border-slate-700 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                        </path>
+                                    </svg>
+                                    Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow py-16 bg-slate-50/50 dark:bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-3xl serif-heading text-slate-900 dark:text-white">Admin Dashboard</h1>
+                    <p class="text-slate-500 dark:text-slate-400 mt-1">Manage bookstore inventory</p>
+                </div>
+                <!-- Add Book Button -->
+                <button onclick="openBookModal()"
+                    class="px-6 py-3 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center gap-2 glow-btn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Add New Book
+                </button>
+            </div>
+
+            <!-- Inventory Table -->
+            <div
+                class="glass-card rounded-2xl overflow-hidden overflow-x-auto border border-white/40 dark:border-white/10 shadow-xl">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr
+                            class="bg-slate-100/50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+                            <th
+                                class="px-6 py-4 font-bold text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400">
+                                Book</th>
+                            <th
+                                class="px-6 py-4 font-bold text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400">
+                                Category</th>
+                            <th
+                                class="px-6 py-4 font-bold text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400">
+                                Price</th>
+                            <th
+                                class="px-6 py-4 font-bold text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400">
+                                Stock</th>
+                            <th
+                                class="px-6 py-4 font-bold text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400 text-right">
+                                Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-table-body"
+                        class="divide-y divide-slate-200 dark:divide-slate-700 bg-white/20 dark:bg-slate-900/20 backdrop-blur-md">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Add/Edit -->
+    <div id="book-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeBookModal()"></div>
+        <div
+            class="relative bg-white dark:bg-slate-800 w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700 max-h-[90vh] flex flex-col">
+            <div
+                class="px-8 py-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+                <h3 id="modal-title" class="text-2xl serif-heading font-bold text-slate-900 dark:text-white">Add New
+                    Book</h3>
+                <button onclick="closeBookModal()"
+                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-8 overflow-y-auto custom-scrollbar">
+                <form id="book-form" class="space-y-6">
+                    <input type="hidden" id="book-id">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label
+                                class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Title</label>
+                            <input type="text" id="book-title" required
+                                class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-white">
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Author</label>
+                            <input type="text" id="book-author" required
+                                class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-white">
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Category</label>
+                            <select id="book-category" required
+                                class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-white">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Price
+                                ($)</label>
+                            <input type="number" step="0.01" id="book-price" required
+                                class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-white">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Stock
+                                Amount</label>
+                            <input type="number" id="book-stock" required
+                                class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-white">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Image
+                                URL</label>
+                            <input type="url" id="book-image" required
+                                class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-white"
+                                placeholder="https://lh3.googleusercontent.com/...">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label
+                                class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Description</label>
+                            <textarea id="book-desc" rows="3" required
+                                class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-slate-900 dark:text-white"></textarea>
+                        </div>
+
+                        <div class="md:col-span-2 flex items-center">
+                            <input type="checkbox" id="book-featured"
+                                class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary bg-white dark:bg-slate-900 dark:border-slate-700">
+                            <label class="ml-3 block text-sm font-medium text-slate-700 dark:text-slate-300">Feature
+                                this book on homepage</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div
+                class="px-8 py-5 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex justify-end gap-4">
+                <button type="button" onclick="closeBookModal()"
+                    class="px-6 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium transition-colors">Cancel</button>
+                <button type="submit" form="book-form"
+                    class="px-6 py-2.5 rounded-xl bg-primary text-white font-bold hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all glow-btn">Save
+                    Book</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeDeleteModal()"></div>
+        <div
+            class="relative bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700 p-8 text-center">
+            <div
+                class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                <svg class="w-8 h-8 text-red-600 dark:text-red-500" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                    </path>
+                </svg>
+            </div>
+            <h3 class="text-2xl serif-heading font-bold text-slate-900 dark:text-white mb-2">Delete Book</h3>
+            <p class="text-slate-500 dark:text-slate-400 mb-8">Are you sure you want to delete <span
+                    id="delete-book-title" class="font-bold text-slate-700 dark:text-slate-300"></span>? This action
+                cannot be undone.</p>
+
+            <div class="flex flex-col gap-3">
+                <button id="confirm-delete-btn"
+                    class="w-full px-6 py-3 rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 shadow-lg shadow-red-600/20 transition-all">Delete
+                    Permanently</button>
+                <button onclick="closeDeleteModal()"
+                    class="w-full px-6 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-medium transition-colors border border-transparent dark:border-slate-700">Cancel</button>
+            </div>
+            <input type="hidden" id="delete-book-id">
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Require Admin Access
+        document.addEventListener('DOMContentLoaded', () => {
+            requireAdmin();
+            renderTable();
+            populateCategories();
+
+            document.getElementById('book-form').addEventListener('submit', handleSaveBook);
+        });
+
+        const tableBody = document.getElementById('books-table-body');
+        const modal = document.getElementById('book-modal');
+        const deleteModal = document.getElementById('delete-modal');
+
+        function renderTable() {
+            tableBody.innerHTML = '';
+            window.books.slice().reverse().forEach(book => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors group';
+                tr.innerHTML = `
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-slate-200 dark:bg-slate-700 shadow-sm transition-transform group-hover:scale-105">
+                                <img src="${book.image}" class="w-full h-full object-cover" alt="book cover">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">${book.title}</h4>
+                                <p class="text-xs text-slate-500 font-medium mt-0.5">${book.author}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold rounded-md uppercase tracking-widest border border-slate-200 dark:border-slate-700">${book.category}</span>
+                    </td>
+                    <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">
+                        $${book.price.toFixed(2)}
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${book.stock > 10 ? 'bg-green-100/50 text-green-700 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800/50' : book.stock > 0 ? 'bg-yellow-100/50 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800/50' : 'bg-red-100/50 text-red-700 dark:bg-red-900/30 dark:text-red-400 border border-red-200 dark:border-red-800/50'}">
+                            ${book.stock || 0} in stock
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex justify-end gap-2">
+                            <button onclick="editBook(${book.id})" class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </button>
+                            <button onclick="confirmDelete(${book.id})" class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function populateCategories() {
+            const select = document.getElementById('book-category');
+            select.innerHTML = window.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        }
+
+        function openBookModal() {
+            document.getElementById('book-form').reset();
+            document.getElementById('book-id').value = '';
+            document.getElementById('modal-title').textContent = 'Add New Book';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // tiny animation effect
+            modal.children[1].style.transform = 'scale(0.95)';
+            modal.children[1].style.opacity = '0';
+            requestAnimationFrame(() => {
+                modal.children[1].style.transition = 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
+                modal.children[1].style.transform = 'scale(1)';
+                modal.children[1].style.opacity = '1';
+            });
+        }
+
+        function closeBookModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function editBook(id) {
+            const book = window.books.find(b => b.id === id);
+            if (!book) return;
+
+            document.getElementById('book-id').value = book.id;
+            document.getElementById('book-title').value = book.title;
+            document.getElementById('book-author').value = book.author;
+            document.getElementById('book-category').value = book.category;
+            document.getElementById('book-price').value = book.price;
+            document.getElementById('book-stock').value = book.stock || 0;
+            document.getElementById('book-image').value = book.image;
+            document.getElementById('book-desc').value = book.description || '';
+            document.getElementById('book-featured').checked = book.featured;
+
+            document.getElementById('modal-title').textContent = 'Edit Book';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            modal.children[1].style.transform = 'scale(1)';
+            modal.children[1].style.opacity = '1';
+        }
+
+        function handleSaveBook(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('book-id').value;
+            const newBook = {
+                title: document.getElementById('book-title').value,
+                author: document.getElementById('book-author').value,
+                category: document.getElementById('book-category').value,
+                price: parseFloat(document.getElementById('book-price').value),
+                stock: parseInt(document.getElementById('book-stock').value),
+                image: document.getElementById('book-image').value,
+                description: document.getElementById('book-desc').value,
+                featured: document.getElementById('book-featured').checked,
+            };
+
+            let booksArr = window.books;
+
+            if (id) {
+                // Update
+                const index = booksArr.findIndex(b => b.id === parseInt(id));
+                if (index !== -1) {
+                    newBook.id = parseInt(id);
+                    // Retain existing rating
+                    newBook.rating = booksArr[index].rating || 4.5;
+                    booksArr[index] = newBook;
+                }
+            } else {
+                // Create
+                newBook.id = Date.now();
+                newBook.rating = 5.0; // Default rating for new books
+                booksArr.push(newBook);
+            }
+
+            saveBooks(booksArr);
+            renderTable();
+            closeBookModal();
+        }
+
+        function confirmDelete(id) {
+            const book = window.books.find(b => b.id === id);
+            if (!book) return;
+
+            document.getElementById('delete-book-id').value = id;
+            document.getElementById('delete-book-title').textContent = book.title;
+
+            deleteModal.classList.remove('hidden');
+            deleteModal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            deleteModal.classList.add('hidden');
+            deleteModal.classList.remove('flex');
+        }
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+            const id = parseInt(document.getElementById('delete-book-id').value);
+            let booksArr = window.books.filter(b => b.id !== id);
+
+            saveBooks(booksArr);
+            renderTable();
+            closeDeleteModal();
+        });
+    </script>
+</body>
+
+</html>
